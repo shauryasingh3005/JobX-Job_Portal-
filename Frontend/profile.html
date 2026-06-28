@@ -55,10 +55,9 @@
 
   <div class="row">
 
-    <!-- LEFT -->
+    
     <div class="col-lg-8">
 
-      <!-- Profile -->
       <div class="card-custom p-0">
         <div class="cover"></div>
 
@@ -68,7 +67,6 @@
 </div>
       </div>
 
-      <!-- Matches -->
       <div class="card-custom">
         <h5>Top Job Matches</h5>
         <div id="matchContainer"></div>
@@ -76,10 +74,8 @@
 
     </div>
 
-    <!-- RIGHT -->
     <div class="col-lg-4">
 
-      <!-- Skills -->
       <div class="card-custom">
         <h5>Skills</h5>
         <div id="skillsContainer"></div>
@@ -102,10 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
   loadProgress(userId);
 });
 
-
-// =======================
-// PROFILE
-// =======================
 function loadProfile(userId) {
   fetch(`http://localhost:3000/profile/${userId}`)
     .then(res => res.json())
@@ -127,10 +119,6 @@ function loadProfile(userId) {
     });
 }
 
-
-// =======================
-// MATCHES
-// =======================
 function loadMatches(userId) {
 
   fetch(`http://localhost:3000/recommended-jobs/${userId}`)
@@ -158,7 +146,7 @@ function loadMatches(userId) {
           ${
             missing.length > 0
             ? `
-              🔥 ${missing.length} skill away!
+               ${missing.length} skill away!
 
               ${missing.map(skill => `
                 <div class="mt-2">
@@ -190,9 +178,6 @@ function loadMatches(userId) {
 }
 
 
-// =======================
-// LEARN (SAFE VERSION)
-// =======================
 function learnSkills(skill) {
   const query = encodeURIComponent(skill + " tutorial");
 
@@ -200,9 +185,6 @@ function learnSkills(skill) {
 }
 
 
-// =======================
-// MARK LEARNED
-// =======================
 function markLearned(skill) {
   const userId = localStorage.getItem("user_id") || 1;
 
@@ -224,9 +206,6 @@ function markLearned(skill) {
 }
 
 
-// =======================
-// PROGRESS
-// =======================
 function loadProgress(userId) {
   fetch(`http://localhost:3000/learning-progress/${userId}`)
     .then(res => res.json())

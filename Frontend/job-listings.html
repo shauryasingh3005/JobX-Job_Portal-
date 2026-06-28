@@ -14,7 +14,7 @@ body {
   font-family: 'Segoe UI', sans-serif;
 }
 
-/* Glass cards */
+
 .glass {
   background: rgba(255,255,255,0.05);
   backdrop-filter: blur(12px);
@@ -23,7 +23,6 @@ body {
   margin-bottom: 20px;
 }
 
-/* Job card */
 .job-card {
   background: rgba(255,255,255,0.05);
   padding: 15px;
@@ -31,7 +30,6 @@ body {
   margin-top: 10px;
 }
 
-/* Status badges */
 .status {
   padding: 3px 10px;
   border-radius: 10px;
@@ -42,7 +40,6 @@ body {
 .interview { background: #f59e0b; }
 .rejected { background: #dc2626; }
 
-/* Buttons */
 .btn-glow {
   background: #1e3a8a;
   color: white;
@@ -102,7 +99,6 @@ body {
 </div>
   <div class="row">
 
-    <!-- LEFT: RECOMMENDED JOBS -->
     <div class="col-lg-6">
 
       <div class="glass">
@@ -116,7 +112,6 @@ body {
 
     </div>
 
-    <!-- RIGHT: APPLICATION HISTORY -->
     <div class="col-lg-6">
   <div class="glass">
     <h4>Your Applications</h4>
@@ -136,7 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const userId = localStorage.getItem("user_id") ||1;
 
-  // ✅ 1. Stats
   fetch(`http://localhost:3000/dashboard/stats/${userId}`)
     .then(res => res.json())
     .then(data => {
@@ -149,7 +143,6 @@ document.addEventListener("DOMContentLoaded", () => {
     .catch(err => console.error("Stats error:", err));
 
 
-  // ✅ 2. Recommended Jobs (SAFE)
   fetch(`http://localhost:3000/recommended-jobs/${userId}`)
     .then(res => {
       if (!res.ok) throw new Error("Route not found");
@@ -192,7 +185,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-  // ✅ 3. Applications
   fetch(`http://localhost:3000/dashboard/recent-applications/${userId}`)
     .then(res => res.json())
     .then(data => {
@@ -231,7 +223,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// ✅ Apply Job
 function applyJob(jobId) {
   const userId = localStorage.getItem("user_id");
 
