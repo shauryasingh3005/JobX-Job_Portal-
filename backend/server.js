@@ -4,9 +4,6 @@ const cors = require("cors");
 
 const app = express();
 
-// ==========================
-// ✅ MIDDLEWARE
-// ==========================
 app.use(cors());
 app.use(express.json());
 
@@ -29,18 +26,11 @@ db.connect((err) => {
   }
 });
 
-// ==========================
-// 🚀 BASIC ROUTE
-// ==========================
 app.get("/", (req, res) => {
-  res.send("Server running 🚀");
+  res.send("Server running ");
 });
 
-// ==========================
-// 🔐 AUTH ROUTES
-// ==========================
 
-// SIGNUP
 app.post("/signup", (req, res) => {
   const { name, email, password } = req.body;
 
@@ -60,7 +50,6 @@ app.post("/signup", (req, res) => {
   );
 });
 
-// LOGIN (🔥 MATCHES YOUR FRONTEND)
 app.post("/login", (req, res) => {
   const { email, password } = req.body;
 
@@ -78,7 +67,7 @@ app.post("/login", (req, res) => {
       if (user.password_hash === password) {
         return res.json({
           success: true,
-          user_id: user.user_id   // 🔥 IMPORTANT
+          user_id: user.user_id   
         });
       }
 
@@ -87,11 +76,6 @@ app.post("/login", (req, res) => {
   );
 });
 
-// ==========================
-// 💼 JOB ROUTES
-// ==========================
-
-// GET JOBS
 app.get("/jobs", (req, res) => {
   db.query("SELECT * FROM jobs", (err, results) => {
     if (err) return res.status(500).send("Error fetching jobs");
@@ -99,7 +83,7 @@ app.get("/jobs", (req, res) => {
   });
 });
 
-// APPLY JOB
+
 app.post("/apply", (req, res) => {
   const { user_id, job_id } = req.body;
 
@@ -127,9 +111,7 @@ app.post("/apply", (req, res) => {
   );
 });
 
-// ==========================
-// 🏢 COMPANY ROUTES
-// ==========================
+
 app.get("/companies", (req, res) => {
   db.query("SELECT * FROM companies", (err, results) => {
     if (err) return res.status(500).send("Error fetching companies");
@@ -137,11 +119,6 @@ app.get("/companies", (req, res) => {
   });
 });
 
-// ==========================
-// 📊 DASHBOARD ROUTES
-// ==========================
-
-// STATS
 app.get("/dashboard/stats/:userId", (req, res) => {
   const userId = req.params.userId;
 
@@ -175,7 +152,7 @@ app.get("/dashboard/stats/:userId", (req, res) => {
   );
 });
 
-// RECENT APPLICATIONS
+
 app.get("/dashboard/recent-applications/:userId", (req, res) => {
   const userId = req.params.userId;
 
@@ -199,9 +176,6 @@ app.get("/dashboard/recent-applications/:userId", (req, res) => {
   });
 });
 
-// ==========================
-// 🚀 START SERVER
-// ==========================
 app.listen(3000, () => {
   console.log("🚀 Server running at http://localhost:3000");
 });
@@ -292,7 +266,7 @@ app.get('/recommended-jobs/:id', (req, res) => {
           }
         });
 
-        // Convert to array + calculate %
+        
         const jobs = Object.values(jobsMap)
           .map(job => ({
             ...job,
@@ -316,7 +290,7 @@ app.post('/save-skills', (req, res) => {
     return res.status(400).json({ error: "Missing data" });
   }
 
-  // Step 1: Get skill_ids from names
+  
   const query = `
     SELECT skill_id, skill_name 
     FROM skills 
@@ -355,7 +329,7 @@ app.get('/user-skills/:id', (req, res) => {
     (err, results) => {
       if (err) return res.status(500).send(err);
 
-      res.json(results); // empty [] or filled
+      res.json(results); 
     }
   );
 });
@@ -372,16 +346,16 @@ app.post('/mark-learned', (req, res) => {
   db.query(query, [user_id, skill_name], (err) => {
     if (err) {
       if (err.code === 'ER_DUP_ENTRY') {
-        return res.send("Already learned ✅");
+        return res.send("Already learned");
       }
       return res.status(500).send(err);
     }
 
-    res.send("Skill learned 🚀");
+    res.send("Skill learned");
   });
 });
 
-// 🔍 HOMEPAGE SEARCH (separate from /jobs)
+
 app.get("/search-jobs", (req, res) => {
   const search = req.query.q || "";
   console.log("Search query:", search);
